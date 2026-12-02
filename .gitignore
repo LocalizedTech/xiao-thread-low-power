@@ -1,0 +1,5 @@
+/.esphome/
+/.esphome-build/
+/.venv/
+__pycache__/
+secrets.yaml

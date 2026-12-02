@@ -1,0 +1,53 @@
+esphome:
+  name: xiao-thread-low-power
+  min_version: 2026.11.0
+  on_boot:
+    priority: -100
+    then:
+      # Let Zephyr idle longer between ESPHome component loops.
+      - lambda: App.set_loop_interval(100);
+
+nrf52:
+  board: xiao_ble
+  toolchain: sdk-nrf
+  framework:
+    version: "2.9.2"
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [xiao_thread_ota]
+
+xiao_thread_ota:
+
+logger:
+  # Keep logs available over the ESPHome API without enabling USB CDC.
+  baud_rate: 0
+  logs:
+    preferences: WARN
+
+api:
+  reboot_timeout: 0s
+
+network:
+  enable_ipv6: true
+
+openthread:
+  device_type: MTD
+  poll_period: 1s
+  tlv: !secret thread_active_dataset_tlvs
+  force_dataset: true
+
+ota:
+  - platform: zephyr_mcumgr
+    transport:
+      udp: true
+
+switch:
+  - platform: gpio
+    name: Red LED
+    pin:
+      number: P0.26
+      inverted: true
+    restore_mode: ALWAYS_OFF
