@@ -17,9 +17,11 @@ external_components:
   - source:
       type: local
       path: components
-    components: [xiao_thread_ota]
+    components: [xiao_thread_ota, xiao_thread_low_power]
 
 xiao_thread_ota:
+
+xiao_thread_low_power:
 
 logger:
   # Keep logs available over the ESPHome API without enabling USB CDC.
@@ -35,7 +37,7 @@ network:
 
 openthread:
   device_type: MTD
-  poll_period: 1s
+  poll_period: 10s
   tlv: !secret thread_active_dataset_tlvs
   force_dataset: true
 

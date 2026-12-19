@@ -1,12 +1,15 @@
 # XIAO Thread Low Power
 
-A minimal ESPHome firmware example for the Seeed Studio XIAO nRF52840 Sense. It runs as a Thread Sleepy End Device, polling its parent once per second while keeping the ESPHome API available for Home Assistant.
+A minimal ESPHome firmware example for the Seeed Studio XIAO nRF52840 Sense. It runs as a Thread Sleepy End Device with a 10-second poll interval and has full OTA support.
 
-The application leaves USB disabled and sends logs over the ESPHome API. Firmware updates run over Thread, and a small local component disables MCUboot's serial interface to reduce idle current.
+The main things that contribute to the lower power consumption are:
+* USB disabled
+* External QSPI flash suspended
+* MCUboot's serial interface disabled
 
 ## Power consumption
 
-Average idle current is about **45 µA** at 3.6 V with USB disconnected, the red LED off, and Home Assistant connected over Thread.
+Average power consumption is roughly 19µA at 3.6V on the XIAO's battery pads with Home Assistant connected over Thread. This has been measured using a Nordic PPK2.
 
 ## License
 
